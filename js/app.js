@@ -444,7 +444,9 @@ function showQuestion() {
       // 漢字に変換している途中の Enter は決定にしない
       if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); }
     });
-    const hint = el('p', { class: 'muted' }, '漢字でも、ひらがなでもOK');
+    // 英語の教科の問題は、英語で書くことを伝える
+    const english = subjectOfUnit(q.unit)?.id === 'eigo';
+    const hint = el('p', { class: 'muted' }, english ? '英語で書こう（大文字・小文字はどちらでもOK）' : '漢字でも、ひらがなでもOK');
     area.append(box, hint, after, el('div', { class: 'mt' }), decide, el('div', { class: 'row mt' }, giveup));
     s.timeout = () => finish(false, () => show(false), box.value.trim() || null);
     focusEl = box;
