@@ -15,6 +15,8 @@ import { UNITS as SUUGAKU2_UNITS } from './suugaku2/units.js';
 import { QUESTIONS as SUUGAKU2_QS } from './suugaku2/index.js';
 import { UNITS as CHIRI_UNITS } from './chiri/units.js';
 import { QUESTIONS as CHIRI_QS } from './chiri/index.js';
+import { UNITS as EIGO_UNITS } from './eigo/units.js';
+import { QUESTIONS as EIGO_QS } from './eigo/index.js';
 import { YOMI } from './yomi.js';
 import { WHY } from './why/index.js';
 
@@ -27,6 +29,7 @@ export const SUBJECTS = [
   { id: 'suugakua', name: '数学A', units: SUUGAKUA_UNITS, questions: SUUGAKUA_QS, fields: ['用語', '性質', '計算'] },
   { id: 'suugaku2', name: '数学Ⅱ', units: SUUGAKU2_UNITS, questions: SUUGAKU2_QS, fields: ['用語', '性質', '計算'] },
   { id: 'chiri', name: '地理総合', units: CHIRI_UNITS, questions: CHIRI_QS, fields: ['用語', 'しくみ', '地域', '統計'] },
+  { id: 'eigo', name: '英語コミュⅡ', units: EIGO_UNITS, questions: EIGO_QS, fields: ['単語', '熟語', '文法'] },
 ];
 
 export const ALL_UNITS = SUBJECTS.flatMap(s => s.units);
