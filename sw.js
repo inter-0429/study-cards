@@ -9,7 +9,8 @@
 // v22: スカウトの演出を豪華に（照明・段階演出・フラッシュ・カードめくり・紙吹雪）
 // v21: オーダー（打順）・選手の成績・強い選手は打球が伸びる
 // v20: 野球モードの効果音（打球音・歓声・アウト・スカウト）
-const CACHE = 'hero-study-v28';
+// v29: 英語コミュⅡ（単語・熟語・文法）を足した（data/eigo/）
+const CACHE = 'hero-study-v29';
 const ASSETS = [
   './',
   './index.html',
@@ -51,6 +52,7 @@ const ASSETS = [
   './data/why/suugakua.js',
   './data/why/suugaku2.js',
   './data/why/chiri.js',
+  './data/why/eigo.js',
   './data/kagaku/units.js',
   './data/kagaku/index.js',
   './data/kagaku/k01.js',
@@ -116,6 +118,13 @@ const ASSETS = [
   './data/chiri/c04.js',
   './data/chiri/c05.js',
   './data/chiri/c06.js',
+  './data/eigo/units.js',
+  './data/eigo/index.js',
+  './data/eigo/e01.js',
+  './data/eigo/e02.js',
+  './data/eigo/e03.js',
+  './data/eigo/e04.js',
+  './data/eigo/e05.js',
 ];
 
 self.addEventListener('install', (e) => {
