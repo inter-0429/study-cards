@@ -10,7 +10,8 @@
 // v21: オーダー（打順）・選手の成績・強い選手は打球が伸びる
 // v20: 野球モードの効果音（打球音・歓声・アウト・スカウト）
 // v29: 英語コミュⅡ（単語・熟語・文法）を足した（data/eigo/）
-const CACHE = 'hero-study-v29';
+// v30: 生物基礎に五次〜八次（体温・水分、血液凝固、循環、肝臓と腎臓）を足した
+const CACHE = 'hero-study-v30';
 const ASSETS = [
   './',
   './index.html',
@@ -69,6 +70,10 @@ const ASSETS = [
   './data/seibutsu/s02.js',
   './data/seibutsu/s03.js',
   './data/seibutsu/s04.js',
+  './data/seibutsu/s05.js',
+  './data/seibutsu/s06.js',
+  './data/seibutsu/s07.js',
+  './data/seibutsu/s08.js',
   './data/seibutsu/iikae.js',
   './data/butsuri/units.js',
   './data/butsuri/index.js',
