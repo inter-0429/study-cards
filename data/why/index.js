@@ -9,5 +9,6 @@ import { WHY as SUUGAKU2 } from './suugaku2.js';
 import { WHY as CHIRI } from './chiri.js';
 import { WHY as EIGO } from './eigo.js';
 import { WHY as RONPYO } from './ronpyo.js';
+import { WHY as TANGO } from './tango.js';
 
-export const WHY = { ...REKISHI, ...KAGAKU, ...SEIBUTSU, ...BUTSURI, ...SUUGAKU, ...SUUGAKUA, ...SUUGAKU2, ...CHIRI, ...EIGO, ...RONPYO };
+export const WHY = { ...REKISHI, ...KAGAKU, ...SEIBUTSU, ...BUTSURI, ...SUUGAKU, ...SUUGAKUA, ...SUUGAKU2, ...CHIRI, ...EIGO, ...RONPYO, ...TANGO };
