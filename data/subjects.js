@@ -19,6 +19,8 @@ import { UNITS as EIGO_UNITS } from './eigo/units.js';
 import { QUESTIONS as EIGO_QS } from './eigo/index.js';
 import { UNITS as RONPYO_UNITS } from './ronpyo/units.js';
 import { QUESTIONS as RONPYO_QS } from './ronpyo/index.js';
+import { UNITS as TANGO_UNITS } from './tango/units.js';
+import { QUESTIONS as TANGO_QS } from './tango/index.js';
 import { YOMI } from './yomi.js';
 import { WHY } from './why/index.js';
 
@@ -33,6 +35,7 @@ export const SUBJECTS = [
   { id: 'chiri', name: '地理総合', units: CHIRI_UNITS, questions: CHIRI_QS, fields: ['用語', 'しくみ', '地域', '統計'] },
   { id: 'eigo', name: '英語コミュⅡ', units: EIGO_UNITS, questions: EIGO_QS, fields: ['単語', '熟語', '文法'] },
   { id: 'ronpyo', name: '論理・表現Ⅱ', units: RONPYO_UNITS, questions: RONPYO_QS, fields: ['準動詞', '使役・知覚', '仮定法'] },
+  { id: 'tango', name: '英単語（基本）', units: TANGO_UNITS, questions: TANGO_QS, fields: ['動詞', '名詞', '形容詞', '副詞'] },
 ];
 
 export const ALL_UNITS = SUBJECTS.flatMap(s => s.units);
