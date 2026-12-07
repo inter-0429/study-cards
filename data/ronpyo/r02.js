@@ -1,0 +1,23 @@
+// 論理・表現Ⅱ 二次試験「分詞（する・される）」
+export const QUESTIONS = [
+  {id: "r02-001",unit: "r02",field: "準動詞",type: "choice",q: "Look at the (　) baby.（眠っている）",choices: ["slept","sleep","sleeping","sleeps"],answer: 2,exp: "「〜している」は -ing。"},
+  {id: "r02-002",unit: "r02",field: "準動詞",type: "choice",q: "The window (　) by the ball was repaired.（ボールで割られた）",choices: ["broken","breaking","broke","breaks"],answer: 0,exp: "窓は「割られた」側なので過去分詞 broken。"},
+  {id: "r02-003",unit: "r02",field: "準動詞",type: "choice",q: "The language (　) in Brazil is Portuguese.",choices: ["speaking","speaks","to speak","spoken"],answer: 3,exp: "言語は「話される」側なので spoken。"},
+  {id: "r02-004",unit: "r02",field: "準動詞",type: "choice",q: "I was (　) at the news.（私は驚いた）",choices: ["surprising","surprised","surprise","surprises"],answer: 1,exp: "人が「驚かされた」ので過去分詞。"},
+  {id: "r02-005",unit: "r02",field: "準動詞",type: "choice",q: "The game was very (　).（わくわくする試合）",choices: ["exciting","excited","excite","excites"],answer: 0,exp: "試合は人をわくわくさせる側なので -ing。"},
+  {id: "r02-006",unit: "r02",field: "準動詞",type: "choice",q: "I have a friend (　) Kenta.（健太と呼ばれている）",choices: ["calling","called","calls","to call"],answer: 1,exp: "友だちは「呼ばれている」側なので called。"},
+  {id: "r02-007",unit: "r02",field: "準動詞",type: "choice",q: "The book (　) by her is popular.（彼女が書いた本）",choices: ["writing","wrote","written","writes"],answer: 2,exp: "本は「書かれた」側なので written。"},
+  {id: "r02-008",unit: "r02",field: "準動詞",type: "choice",q: "The gate remained (　) all night.（閉じられたまま）",choices: ["closing","close","closes","closed"],answer: 3,exp: "remain ＋ 過去分詞 ＝〜されたままだ。"},
+  {id: "r02-009",unit: "r02",field: "準動詞",type: "tf",q: "「割られた窓」は a broken window と言う。",answer: true,exp: "窓は割られた側なので過去分詞。"},
+  {id: "r02-010",unit: "r02",field: "準動詞",type: "tf",q: "「話されている言語」は the speaking language と言う。",answer: false,exp: "正しくは the language spoken。言語は話される側。"},
+  {id: "r02-011",unit: "r02",field: "準動詞",type: "tf",q: "人が退屈しているときは bored を使う。",answer: true,exp: "人が感じる気持ちは過去分詞。"},
+  {id: "r02-012",unit: "r02",field: "準動詞",type: "tf",q: "The movie was bored. は「その映画は退屈だった」の正しい英文である。",answer: false,exp: "映画は人を退屈させる側なので boring。"},
+  {id: "r02-013",unit: "r02",field: "準動詞",type: "order",q: "「カナダで話されている言語」になるように並べよう",choices: ["in Canada","the language","spoken"],answer: [1,2,0],exp: "the language spoken in Canada。2語以上なので名詞のうしろから。"},
+  {id: "r02-014",unit: "r02",field: "準動詞",type: "order",q: "「ベンチに座っている男の子」になるように並べよう",choices: ["on the bench","sitting","the boy"],answer: [2,1,0],exp: "the boy sitting on the bench。"},
+  {id: "r02-015",unit: "r02",field: "準動詞",type: "input",q: "中国で作られたおもちゃ。a toy (　) in China（make）",answers: ["made"],exp: "おもちゃは作られた側なので過去分詞 made。"},
+  {id: "r02-016",unit: "r02",field: "準動詞",type: "input",q: "走っている犬。a (　) dog（run）",answers: ["running"],exp: "「〜している」は -ing。n を重ねる。"},
+  {id: "r02-017",unit: "r02",field: "準動詞",type: "input",q: "その知らせに私はがっかりした。I was (　) at the news.（disappoint）",answers: ["disappointed"],exp: "人が感じる気持ちは過去分詞。"},
+  {id: "r02-018",unit: "r02",field: "準動詞",type: "input",q: "その話はおもしろかった。The story was (　).（interest）",answers: ["interesting"],exp: "話は人をおもしろがらせる側なので -ing。"},
+  {id: "r02-019",unit: "r02",field: "準動詞",type: "input",q: "英語で書かれた手紙。a letter (　) in English（write）",answers: ["written"],exp: "手紙は書かれた側。write → wrote → written。"},
+  {id: "r02-020",unit: "r02",field: "準動詞",type: "input",q: "彼は疲れているように見えた。He looked (　).（tire）",answers: ["tired"],exp: "人が疲れているのは過去分詞 tired。"},
+];

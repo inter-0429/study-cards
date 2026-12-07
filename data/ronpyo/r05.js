@@ -1,0 +1,23 @@
+// 論理・表現Ⅱ 五次試験「仮定法」
+export const QUESTIONS = [
+  {id: "r05-001",unit: "r05",field: "仮定法",type: "choice",q: "If I (　) rich, I would buy a big house.",choices: ["am","were","will be","have been"],answer: 1,exp: "今の事実の反対なので過去形。be は were。"},
+  {id: "r05-002",unit: "r05",field: "仮定法",type: "choice",q: "If I had studied harder, I (　) the test.",choices: ["would pass","will pass","would have passed","passed"],answer: 2,exp: "過去の事実の反対なので would have ＋ 過去分詞。"},
+  {id: "r05-003",unit: "r05",field: "仮定法",type: "choice",q: "I wish I (　) fly like a bird.",choices: ["could","can","will","am"],answer: 0,exp: "I wish のあとは過去形。"},
+  {id: "r05-004",unit: "r05",field: "仮定法",type: "choice",q: "He talks as if he (　) everything.",choices: ["knows","will know","has known","knew"],answer: 3,exp: "as if のあとは過去形（仮定法）。"},
+  {id: "r05-005",unit: "r05",field: "仮定法",type: "choice",q: "(　) water, no living things could live.",choices: ["With","Without","Because of","If"],answer: 1,exp: "Without 〜 ＝ 〜がなければ。"},
+  {id: "r05-006",unit: "r05",field: "仮定法",type: "choice",q: "If it (　) for your help, I couldn't have finished the work.",choices: ["is not","had not been","has not been","will not be"],answer: 1,exp: "過去の事実の反対なので had not been。"},
+  {id: "r05-007",unit: "r05",field: "仮定法",type: "choice",q: "I wish I (　) harder when I was young.",choices: ["study","studied","had studied","will study"],answer: 2,exp: "若いころ（過去）のことなので had ＋ 過去分詞。"},
+  {id: "r05-008",unit: "r05",field: "仮定法",type: "choice",q: "If she (　) here now, she would help us.",choices: ["is","will be","has been","were"],answer: 3,exp: "今の事実の反対なので were。"},
+  {id: "r05-009",unit: "r05",field: "仮定法",type: "tf",q: "仮定法過去は、今の事実の反対を表す。",answer: true,exp: "形は過去形だが、意味は「今」。"},
+  {id: "r05-010",unit: "r05",field: "仮定法",type: "tf",q: "If I were you, … の were は、主語が I でも使える。",answer: true,exp: "仮定法では主語が何でも were にできる。"},
+  {id: "r05-011",unit: "r05",field: "仮定法",type: "tf",q: "仮定法過去完了の if の中は、過去形を使う。",answer: false,exp: "if の中は had ＋ 過去分詞。"},
+  {id: "r05-012",unit: "r05",field: "仮定法",type: "tf",q: "I wish I can swim. は正しい英文である。",answer: false,exp: "正しくは I wish I could swim."},
+  {id: "r05-013",unit: "r05",field: "仮定法",type: "order",q: "「もし私があなたなら、そうするだろう」になるように並べよう",choices: ["I would do so","If I","were you,"],answer: [1,2,0],exp: "If I were you, I would do so."},
+  {id: "r05-014",unit: "r05",field: "仮定法",type: "order",q: "「もっと早く起きていたら、電車に間に合っただろう」",choices: ["I could have caught","the train","If I had gotten up earlier,"],answer: [2,0,1],exp: "If I had gotten up earlier, I could have caught the train."},
+  {id: "r05-015",unit: "r05",field: "仮定法",type: "input",q: "もし時間があれば、手伝うのに。If I (　) time, I would help you.（have）",answers: ["had"],exp: "今の事実の反対なので過去形 had。"},
+  {id: "r05-016",unit: "r05",field: "仮定法",type: "input",q: "もし私が鳥なら、空を飛べるのに。If I (　) a bird, I could fly.（be）",answers: ["were"],exp: "仮定法の be は were。"},
+  {id: "r05-017",unit: "r05",field: "仮定法",type: "input",q: "雨が降らなかったら、試合に勝っていただろう。If it had not rained, we would have (　) the game.（win）",answers: ["won"],exp: "would have ＋ 過去分詞。win → won → won。"},
+  {id: "r05-018",unit: "r05",field: "仮定法",type: "input",q: "彼はまるで先生のように話す。He talks as if he (　) a teacher.（be）",answers: ["were"],exp: "as if ＋ 過去形。be は were。"},
+  {id: "r05-019",unit: "r05",field: "仮定法",type: "input",q: "携帯電話がなければ、生活は不便だろう。(　) cell phones, our lives would be hard.（〜がなければ）",answers: ["Without"],exp: "Without 〜 ＝ If it were not for 〜。"},
+  {id: "r05-020",unit: "r05",field: "仮定法",type: "input",q: "あの時その本を読んでいたらなあ。I wish I (　) read the book then.（have）",answers: ["had"],exp: "過去のことなので I wish ＋ had ＋ 過去分詞。"},
+];

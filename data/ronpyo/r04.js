@@ -1,0 +1,23 @@
+// 論理・表現Ⅱ 四次試験「完了形の準動詞と分詞構文」
+export const QUESTIONS = [
+  {id: "r04-001",unit: "r04",field: "準動詞",type: "choice",q: "He seems (　) sick last week.",choices: ["to be","being","to have been","having been"],answer: 2,exp: "先週のこと（前のこと）なので to have been。"},
+  {id: "r04-002",unit: "r04",field: "準動詞",type: "choice",q: "I am sorry for (　) you waiting.（待たせたこと）",choices: ["having kept","to keep","keep","kept"],answer: 0,exp: "前置詞 for のあとは -ing。前のことなので having kept。"},
+  {id: "r04-003",unit: "r04",field: "準動詞",type: "choice",q: "(　) hungry, I ate some bread.（おなかがすいていたので）",choices: ["Be","Was","To be","Being"],answer: 3,exp: "Because I was hungry, → Being hungry,"},
+  {id: "r04-004",unit: "r04",field: "準動詞",type: "choice",q: "(　) breakfast, Ken was hungry before noon.（朝食を食べていなかったので）",choices: ["Not having ate","Not having eaten","Having not eat","Not have eaten"],answer: 1,exp: "not は前、have のあとは過去分詞 eaten。"},
+  {id: "r04-005",unit: "r04",field: "準動詞",type: "choice",q: "(　) from the plane, the island looked small.（飛行機から見ると）",choices: ["Seeing","Seen","To see","Saw"],answer: 1,exp: "島は「見られる」側なので過去分詞 Seen。"},
+  {id: "r04-006",unit: "r04",field: "準動詞",type: "choice",q: "(　) what to do, I asked my teacher.（どうしたらいいかわからなかったので）",choices: ["Knowing not","Not know","Not knowing","Known not"],answer: 2,exp: "否定の分詞構文は Not ＋ -ing。"},
+  {id: "r04-007",unit: "r04",field: "準動詞",type: "choice",q: "She seems (　) a lot of money when she was young.（若いころお金持ちだったようだ）",choices: ["to have had","to have","having","had"],answer: 0,exp: "若いころ（前のこと）なので to have had。"},
+  {id: "r04-008",unit: "r04",field: "準動詞",type: "choice",q: "(　) in easy English, the book is good for beginners.（やさしい英語で書かれているので）",choices: ["Writing","To write","Wrote","Written"],answer: 3,exp: "本は「書かれた」側なので Written。"},
+  {id: "r04-009",unit: "r04",field: "準動詞",type: "tf",q: "分詞構文では、ふつう接続詞と主語を消す。",answer: true,exp: "Because I was hungry, → Being hungry,"},
+  {id: "r04-010",unit: "r04",field: "準動詞",type: "tf",q: "分詞構文を否定するとき、not は -ing のうしろに置く。",answer: false,exp: "not はいちばん前。Not knowing …"},
+  {id: "r04-011",unit: "r04",field: "準動詞",type: "tf",q: "「前のこと」を表すときは、to have ＋ 過去分詞 を使う。",answer: true,exp: "seems to have been ＝ 前に〜だったようだ。"},
+  {id: "r04-012",unit: "r04",field: "準動詞",type: "tf",q: "He seems to have been happy. は「彼は今幸せそうだ」という意味である。",answer: false,exp: "「（前に）幸せだったようだ」。今なら seems to be happy。"},
+  {id: "r04-013",unit: "r04",field: "準動詞",type: "order",q: "「疲れていたので、彼女は早く寝た」になるように並べよう",choices: ["she went","Feeling tired,","to bed early"],answer: [1,0,2],exp: "Feeling tired, she went to bed early."},
+  {id: "r04-014",unit: "r04",field: "準動詞",type: "order",q: "「彼はその事故を見たことを否定した」になるように並べよう",choices: ["the accident","He denied","having seen"],answer: [1,2,0],exp: "He denied having seen the accident. 見たのは否定より前。"},
+  {id: "r04-015",unit: "r04",field: "準動詞",type: "input",q: "彼は以前東京に住んでいたようだ。He seems (　) in Tokyo before.（live）",answers: ["to have lived"],exp: "前のことなので to have ＋ 過去分詞。"},
+  {id: "r04-016",unit: "r04",field: "準動詞",type: "input",q: "おなかがすいていたので、パンを食べた。(　) hungry, I ate some bread.（be）",answers: ["Being"],exp: "be 動詞の分詞構文は Being。"},
+  {id: "r04-017",unit: "r04",field: "準動詞",type: "input",q: "左に曲がると、駅が見えます。(　) left, you will see the station.（turn）",answers: ["Turning"],exp: "If you turn left, → Turning left,"},
+  {id: "r04-018",unit: "r04",field: "準動詞",type: "input",q: "上から見ると、町は小さく見えた。(　) from above, the town looked small.（see）",answers: ["Seen"],exp: "町は見られる側なので過去分詞。"},
+  {id: "r04-019",unit: "r04",field: "準動詞",type: "input",q: "何を言えばいいかわからず、だまっていた。(　) what to say, I kept quiet.（know・否定）",answers: ["Not knowing"],exp: "not は前。Not knowing。"},
+  {id: "r04-020",unit: "r04",field: "準動詞",type: "input",q: "彼女は若いころ有名だったようだ。She seems (　) famous when she was young.（be）",answers: ["to have been"],exp: "前のことなので to have been。"},
+];

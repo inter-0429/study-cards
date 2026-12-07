@@ -1,0 +1,23 @@
+// 論理・表現Ⅱ 三次試験「使役動詞と知覚動詞」
+export const QUESTIONS = [
+  {id: "r03-001",unit: "r03",field: "使役・知覚",type: "choice",q: "My mother made me (　) my room.",choices: ["clean","to clean","cleaning","cleaned"],answer: 0,exp: "make ＋ 人 ＋ 原形。"},
+  {id: "r03-002",unit: "r03",field: "使役・知覚",type: "choice",q: "My parents let me (　) their car.",choices: ["to use","use","using","used"],answer: 1,exp: "let ＋ 人 ＋ 原形 ＝（許して）〜させる。"},
+  {id: "r03-003",unit: "r03",field: "使役・知覚",type: "choice",q: "I saw a man (　) the building.（入るのを見た）",choices: ["to enter","entered","enter","enters"],answer: 2,exp: "知覚動詞 see ＋ 人 ＋ 原形。"},
+  {id: "r03-004",unit: "r03",field: "使役・知覚",type: "choice",q: "I had my bike (　).（直してもらった）",choices: ["repair","to repair","repairing","repaired"],answer: 3,exp: "have ＋ 物 ＋ 過去分詞。自転車は直される側。"},
+  {id: "r03-005",unit: "r03",field: "使役・知覚",type: "choice",q: "I heard someone (　) my name.（呼ぶのが聞こえた）",choices: ["call","called","to call","calls"],answer: 0,exp: "hear ＋ 人 ＋ 原形。"},
+  {id: "r03-006",unit: "r03",field: "使役・知覚",type: "choice",q: "The teacher had us (　) the song again.",choices: ["to sing","sing","sung","sang"],answer: 1,exp: "have ＋ 人 ＋ 原形 ＝（頼んで）〜させる。"},
+  {id: "r03-007",unit: "r03",field: "使役・知覚",type: "choice",q: "I got my brother (　) me.（手伝ってもらった）",choices: ["help","helping","to help","helped"],answer: 2,exp: "get ＋ 人 ＋ to ＋ 原形。get だけは to がいる。"},
+  {id: "r03-008",unit: "r03",field: "使役・知覚",type: "choice",q: "I felt the ground (　).（ゆれるのを感じた）",choices: ["to shake","shaken","shook","shake"],answer: 3,exp: "feel ＋ 物 ＋ 原形。"},
+  {id: "r03-009",unit: "r03",field: "使役・知覚",type: "tf",q: "make ＋ 人 ＋ 原形 で「（人）に〜させる」という意味になる。",answer: true,exp: "to はつけない。"},
+  {id: "r03-010",unit: "r03",field: "使役・知覚",type: "tf",q: "My sister let me to use her bike. は正しい英文である。",answer: false,exp: "正しくは let me use。let のあとに to はつけない。"},
+  {id: "r03-011",unit: "r03",field: "使役・知覚",type: "tf",q: "I had my hair cut. の cut は過去分詞である。",answer: true,exp: "cut は cut-cut-cut。髪は切られる側。"},
+  {id: "r03-012",unit: "r03",field: "使役・知覚",type: "tf",q: "get ＋ 人 のあとも、to をつけずに原形を置く。",answer: false,exp: "get ＋ 人 ＋ to ＋ 原形。get だけは to がいる。"},
+  {id: "r03-013",unit: "r03",field: "使役・知覚",type: "order",q: "「彼は私にその重いかばんを運ばせた」になるように並べよう",choices: ["carry","He made me","the heavy bag"],answer: [1,0,2],exp: "He made me carry the heavy bag."},
+  {id: "r03-014",unit: "r03",field: "使役・知覚",type: "order",q: "「私は時計を直してもらった」になるように並べよう",choices: ["repaired","I had","my watch"],answer: [1,2,0],exp: "I had my watch repaired. 時計は直される側。"},
+  {id: "r03-015",unit: "r03",field: "使役・知覚",type: "input",q: "先生は私たちを早く帰らせてくれた。The teacher let us (　) home early.（go）",answers: ["go"],exp: "let ＋ 人 ＋ 原形。"},
+  {id: "r03-016",unit: "r03",field: "使役・知覚",type: "input",q: "父は私に皿を洗わせた。My father made me (　) the dishes.（wash）",answers: ["wash"],exp: "make ＋ 人 ＋ 原形。"},
+  {id: "r03-017",unit: "r03",field: "使役・知覚",type: "input",q: "私は彼が歌うのを聞いた。I heard him (　).（sing）",answers: ["sing","singing"],exp: "hear ＋ 人 ＋ 原形（-ing でもよい）。"},
+  {id: "r03-018",unit: "r03",field: "使役・知覚",type: "input",q: "私は写真をとってもらった。I had my picture (　).（take）",answers: ["taken"],exp: "have ＋ 物 ＋ 過去分詞。take → took → taken。"},
+  {id: "r03-019",unit: "r03",field: "使役・知覚",type: "input",q: "私は姉に宿題を手伝ってもらった。I got my sister (　) me.（help）",answers: ["to help"],exp: "get ＋ 人 ＋ to ＋ 原形。"},
+  {id: "r03-020",unit: "r03",field: "使役・知覚",type: "input",q: "私は鳥が飛んでいくのを見た。I saw a bird (　) away.（fly）",answers: ["fly","flying"],exp: "see ＋ 物 ＋ 原形（-ing でもよい）。"},
+];

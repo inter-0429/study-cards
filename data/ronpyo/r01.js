@@ -1,0 +1,23 @@
+// 論理・表現Ⅱ 一次試験「動名詞と不定詞の使い分け」
+export const QUESTIONS = [
+  {id: "r01-001",unit: "r01",field: "準動詞",type: "choice",q: "She is good at (　) the piano.",choices: ["play","to play","playing","played"],answer: 2,exp: "前置詞 at のあとは動名詞 playing。"},
+  {id: "r01-002",unit: "r01",field: "準動詞",type: "choice",q: "We enjoyed (　) songs together.",choices: ["singing","to sing","sing","sang"],answer: 0,exp: "enjoy のあとは -ing だけ。"},
+  {id: "r01-003",unit: "r01",field: "準動詞",type: "choice",q: "They decided (　) a new car.",choices: ["buying","buy","bought","to buy"],answer: 3,exp: "decide は to 不定詞をとる（これからすること）。"},
+  {id: "r01-004",unit: "r01",field: "準動詞",type: "choice",q: "My father stopped (　) coffee.（コーヒーを飲むのをやめた）",choices: ["to drink","drinking","drink","drank"],answer: 1,exp: "stop -ing ＝〜するのをやめる。"},
+  {id: "r01-005",unit: "r01",field: "準動詞",type: "choice",q: "Remember (　) the door when you go out.（これから鍵をかける）",choices: ["locking","to lock","locks","locked"],answer: 1,exp: "これからのことは remember to。"},
+  {id: "r01-006",unit: "r01",field: "準動詞",type: "choice",q: "She is used to (　) alone.（一人暮らしに慣れている）",choices: ["live","to live","lived","living"],answer: 3,exp: "be used to の to は前置詞なので -ing。"},
+  {id: "r01-007",unit: "r01",field: "準動詞",type: "choice",q: "We couldn't help (　) when we saw the picture.",choices: ["smiling","smile","to smile","smiled"],answer: 0,exp: "can't help -ing ＝〜せずにいられない。"},
+  {id: "r01-008",unit: "r01",field: "準動詞",type: "choice",q: "I'm looking forward to (　) from you.",choices: ["hear","hearing","heard","hears"],answer: 1,exp: "look forward to の to は前置詞なので -ing。"},
+  {id: "r01-009",unit: "r01",field: "準動詞",type: "tf",q: "前置詞のあとの動詞は、-ing の形にする。",answer: true,exp: "without saying、good at playing など。"},
+  {id: "r01-010",unit: "r01",field: "準動詞",type: "tf",q: "enjoy のあとには、to 不定詞を置くことが多い。",answer: false,exp: "enjoy のあとは -ing だけ。enjoy to 〜 は×。"},
+  {id: "r01-011",unit: "r01",field: "準動詞",type: "tf",q: "remember to 〜 は「（これから）忘れずに〜する」という意味である。",answer: true,exp: "remember -ing は「（前に）〜したことを覚えている」。"},
+  {id: "r01-012",unit: "r01",field: "準動詞",type: "tf",q: "It's no use to cry. は正しい英文である。",answer: false,exp: "正しくは It's no use crying.（泣いてもむだだ）"},
+  {id: "r01-013",unit: "r01",field: "準動詞",type: "order",q: "「彼は何も言わずに部屋を出た」になるように並べよう",choices: ["saying anything","He left the room","without"],answer: [1,2,0],exp: "He left the room without saying anything. 前置詞 without のあとは -ing。"},
+  {id: "r01-014",unit: "r01",field: "準動詞",type: "order",q: "「本を読むことはとても楽しい」になるように並べよう",choices: ["is","a lot of fun","Reading books"],answer: [2,0,1],exp: "Reading books is a lot of fun. 動名詞は主語にもなる。"},
+  {id: "r01-015",unit: "r01",field: "準動詞",type: "input",q: "彼は部屋のそうじで忙しかった。He was busy (　) his room.（clean）",answers: ["cleaning"],exp: "be busy -ing ＝〜するのに忙しい。"},
+  {id: "r01-016",unit: "r01",field: "準動詞",type: "input",q: "今さら泣いてもむだだ。It's no use (　) now.（cry）",answers: ["crying"],exp: "It's no use -ing ＝〜してもむだだ。"},
+  {id: "r01-017",unit: "r01",field: "準動詞",type: "input",q: "彼女は1時間走り続けた。She kept (　) for an hour.（run）",answers: ["running"],exp: "keep -ing ＝〜し続ける。n を重ねて running。"},
+  {id: "r01-018",unit: "r01",field: "準動詞",type: "input",q: "私はレポートを書き終えた。I finished (　) the report.（write）",answers: ["writing"],exp: "finish -ing。e を取って writing。"},
+  {id: "r01-019",unit: "r01",field: "準動詞",type: "input",q: "この映画は見る価値がある。This movie is worth (　).（watch）",answers: ["watching"],exp: "be worth -ing ＝〜する価値がある。"},
+  {id: "r01-020",unit: "r01",field: "準動詞",type: "input",q: "私はもっと英語を勉強しようと決めた。I decided (　) English harder.（study）",answers: ["to study"],exp: "decide to ＋ 原形。"},
+];
