@@ -445,7 +445,7 @@ function showQuestion() {
       if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); }
     });
     // 英語の教科の問題は、英語で書くことを伝える
-    const english = ['eigo', 'ronpyo'].includes(subjectOfUnit(q.unit)?.id);
+    const english = ['eigo', 'ronpyo', 'tango'].includes(subjectOfUnit(q.unit)?.id);
     const hint = el('p', { class: 'muted' }, english ? '英語で書こう（大文字・小文字はどちらでもOK）' : '漢字でも、ひらがなでもOK');
     area.append(box, hint, after, el('div', { class: 'mt' }), decide, el('div', { class: 'row mt' }, giveup));
     s.timeout = () => finish(false, () => show(false), box.value.trim() || null);
