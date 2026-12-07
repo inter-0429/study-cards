@@ -14,7 +14,8 @@
 // v31: 生物基礎 五次〜八次を各10問にしぼった
 // v32: 生物基礎 五次〜八次を各20問にもどした
 // v33: 論理・表現Ⅱ（準動詞・使役/知覚動詞・仮定法）を足した（data/ronpyo/）
-const CACHE = 'hero-study-v33';
+// v34: 英単語（基本）1150語を足した（data/tango/）
+const CACHE = 'hero-study-v34';
 const ASSETS = [
   './',
   './index.html',
@@ -58,6 +59,7 @@ const ASSETS = [
   './data/why/chiri.js',
   './data/why/eigo.js',
   './data/why/ronpyo.js',
+  './data/why/tango.js',
   './data/kagaku/units.js',
   './data/kagaku/index.js',
   './data/kagaku/k01.js',
@@ -141,6 +143,17 @@ const ASSETS = [
   './data/ronpyo/r03.js',
   './data/ronpyo/r04.js',
   './data/ronpyo/r05.js',
+  './data/tango/units.js',
+  './data/tango/index.js',
+  './data/tango/w01.js',
+  './data/tango/w02.js',
+  './data/tango/w03.js',
+  './data/tango/w04.js',
+  './data/tango/w05.js',
+  './data/tango/w06.js',
+  './data/tango/w07.js',
+  './data/tango/w08.js',
+  './data/tango/w09.js',
 ];
 
 self.addEventListener('install', (e) => {
