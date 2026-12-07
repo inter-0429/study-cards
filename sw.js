@@ -13,7 +13,8 @@
 // v30: 生物基礎に五次〜八次（体温・水分、血液凝固、循環、肝臓と腎臓）を足した
 // v31: 生物基礎 五次〜八次を各10問にしぼった
 // v32: 生物基礎 五次〜八次を各20問にもどした
-const CACHE = 'hero-study-v32';
+// v33: 論理・表現Ⅱ（準動詞・使役/知覚動詞・仮定法）を足した（data/ronpyo/）
+const CACHE = 'hero-study-v33';
 const ASSETS = [
   './',
   './index.html',
@@ -56,6 +57,7 @@ const ASSETS = [
   './data/why/suugaku2.js',
   './data/why/chiri.js',
   './data/why/eigo.js',
+  './data/why/ronpyo.js',
   './data/kagaku/units.js',
   './data/kagaku/index.js',
   './data/kagaku/k01.js',
@@ -132,6 +134,13 @@ const ASSETS = [
   './data/eigo/e03.js',
   './data/eigo/e04.js',
   './data/eigo/e05.js',
+  './data/ronpyo/units.js',
+  './data/ronpyo/index.js',
+  './data/ronpyo/r01.js',
+  './data/ronpyo/r02.js',
+  './data/ronpyo/r03.js',
+  './data/ronpyo/r04.js',
+  './data/ronpyo/r05.js',
 ];
 
 self.addEventListener('install', (e) => {
