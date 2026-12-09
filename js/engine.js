@@ -5,8 +5,13 @@ import { emptyBaseball } from './baseball.js';
 export const XP_CORRECT = 10;
 export const XP_TIMED_BONUS = 5;
 export const XP_VILLAIN_DEFEAT = 30;
-export const VILLAIN_AFTER_WRONG = 2;
-export const VILLAIN_DEFEAT_STREAK = 2;
+// やり直しの決まり（2026-12-09 オーナー: 2学期期末の見比べから）
+// 1回まちがえたらヴィラン。別の日に2回正解で倒れる（同じ日の2回目は数えない）。
+// 書く形にできる4択のヴィランは、書いて正解したときだけ数える（本番の「書く」に強くするため）。
+export const VILLAIN_AFTER_WRONG = 1;
+export const VILLAIN_DEFEAT_DAYS = 2;
+// この決まりに変えたときの印。前の版の記録を1回だけ読みかえる（applyRedoRule）
+export const REDO_RULE = 1;
 export const CARD_AFTER_CORRECT = 2;
 export const SET_SIZE = 5;
 // 出す問題の形の割合（2026-11-17 オーナー）: 半分を記入（書く問題）、残りを 4択・○×・並べ替え で同じ数ずつ
@@ -76,8 +81,15 @@ export function recordAnswer(state, q, ok, { timed = false, now = Date.now() } =
     rec.correct++;
     rec.streak++;
     let xp = XP_CORRECT + (timed ? XP_TIMED_BONUS : 0);
-    if (rec.villain && rec.streak >= VILLAIN_DEFEAT_STREAK) {
+    // 4択のまま正解しても、書く形にできるヴィランは数えない
+    const counts = !(q.type === 'choice' && URA[q.id]);
+    if (rec.villain && counts) {
+      const days = Array.isArray(rec.villainDays) ? rec.villainDays : [];
+      rec.villainDays = days.includes(day) ? days : [...days, day];
+    }
+    if (rec.villain && (rec.villainDays || []).length >= VILLAIN_DEFEAT_DAYS) {
       rec.villain = false;
+      delete rec.villainDays;
       xp += XP_VILLAIN_DEFEAT;
       events.push({ type: 'villainDefeated', id: q.id });
     }
@@ -90,8 +102,10 @@ export function recordAnswer(state, q, ok, { timed = false, now = Date.now() } =
   } else {
     rec.wrong++;
     rec.streak = 0;
+    if (rec.villain) rec.villainDays = []; // まちがえたら日の数え直し
     if (!rec.villain && rec.wrong >= VILLAIN_AFTER_WRONG) {
       rec.villain = true;
+      rec.villainDays = [];
       events.push({ type: 'villainBorn', id: q.id });
     }
   }
@@ -99,6 +113,18 @@ export function recordAnswer(state, q, ok, { timed = false, now = Date.now() } =
   const rankAfter = rankFor(s.xp).name;
   if (rankAfter !== rankBefore) events.push({ type: 'rankUp', rank: rankAfter });
   return { state: s, events };
+}
+
+// 前の版の記録を、新しいやり直しの決まりに1回だけ読みかえる。
+// 最後の答えがまちがい（streak 0）のままの問題をヴィランにする。もとの記録は変えない
+export function applyRedoRule(state) {
+  if (state.redoRule === REDO_RULE) return state;
+  const s = clone(state);
+  for (const r of Object.values(s.qs || {})) {
+    if (r && !r.villain && r.wrong > 0 && r.streak === 0) { r.villain = true; r.villainDays = []; }
+  }
+  s.redoRule = REDO_RULE;
+  return s;
 }
 
 // ---- 問題選び ----
@@ -180,7 +206,8 @@ export function formatTargets(size, rng = Math.random) {
 }
 
 // 優先順のリストから size 問を選び、形の割合に近づける。
-// lists: [{ qs, max, must }]。must のリストは形に関係なく max 問まで先に入れる（ヴィランなど）。
+// lists: [{ qs, max, must, written }]。must のリストは形に関係なく max 問まで先に入れる（ヴィランなど）。
+// written のリストは、書く形にできる4択を、割合に関係なく書く形で出す（ヴィランのやり直し）。
 // 書く形にできる4択は、記入が足りないとき選択肢なしで出す。足りない形があれば、ほかの形で埋める。
 // 1つの組の中で、記入の答えが同じ問題は2つ入れない（同じ問題が2回出ないように）。
 export function mixSet(lists, size, { rng = Math.random } = {}) {
@@ -216,7 +243,8 @@ export function mixSet(lists, size, { rng = Math.random } = {}) {
       for (const q of l.qs) {
         if (picked.length >= size || n <= 0) break;
         if (ids.has(q.id)) continue;
-        const form = formOf(q, mode === 'strict');
+        const forceWritten = l.written && q.type === 'choice' && toWritten(q) && !dupAnswer(q);
+        const form = forceWritten ? 'written' : formOf(q, mode === 'strict');
         if (!form) continue;
         add(q, form); n--;
       }
@@ -249,13 +277,21 @@ export function stageQuestions(state, subject, unitId) {
   return calc.length ? calc : all;
 }
 
+// まだ解いていない問題を、練習の少ない単元から順に（同じ単元の中はばらばら）
+function freshByUnit(state, questions, pool, rng) {
+  const seenIn = {};
+  for (const q of questions) seenIn[q.unit] = (seenIn[q.unit] || 0) + (state.qs[q.id]?.seen || 0);
+  return shuffle(pool.filter(q => !state.qs[q.id]), rng).sort((a, b) => seenIn[a.unit] - seenIn[b.unit]);
+}
+
+export const MISSION_VILLAINS = 3;
 export function pickMission(state, questions, rng = Math.random, now = Date.now()) {
   const pool = questions.filter(q => isEnabled(state, q.unit) && underDailyMax(state, q, now));
   const rec = q => state.qs[q.id];
   const seenOldest = pool.filter(q => rec(q) && !rec(q).villain).sort((a, b) => (rec(a).lastAt ?? 0) - (rec(b).lastAt ?? 0));
   const picked = mixSet([
-    { qs: shuffle(pool.filter(q => rec(q)?.villain), rng), max: 2, must: true },
-    { qs: shuffle(pool.filter(q => !rec(q)), rng), max: 2, must: true },
+    { qs: shuffle(pool.filter(q => rec(q)?.villain), rng), max: MISSION_VILLAINS, must: true, written: true },
+    { qs: freshByUnit(state, questions, pool, rng), max: 2, must: true },
     { qs: seenOldest },
     { qs: shuffle(pool, rng) },
   ], SET_SIZE, { rng });
@@ -269,8 +305,8 @@ export function pickGame(state, questions, rng = Math.random, now = Date.now()) 
   const rec = q => state.qs[q.id];
   const seenOldest = pool.filter(q => rec(q) && !rec(q).villain).sort((a, b) => (rec(a).lastAt ?? 0) - (rec(b).lastAt ?? 0));
   const picked = mixSet([
-    { qs: shuffle(pool.filter(q => rec(q)?.villain), rng), max: 3, must: true },
-    { qs: shuffle(pool.filter(q => !rec(q)), rng), max: 3, must: true },
+    { qs: shuffle(pool.filter(q => rec(q)?.villain), rng), max: 3, must: true, written: true },
+    { qs: freshByUnit(state, questions, pool, rng), max: 3, must: true },
     { qs: seenOldest },
     { qs: shuffle(pool, rng) },
   ], Math.min(GAME_SIZE, pool.length), { rng });
@@ -329,9 +365,10 @@ export function activeVillainCount(state, questions) {
   return questions.filter(q => isEnabled(state, q.unit) && state.qs[q.id]?.villain).length;
 }
 
-// 特訓のラウンド末尾にもう一度出す問題（正解したがまだ倒せていないヴィラン）
+// 特訓のラウンド末尾にもう一度出す問題（このラウンドでまちがえたままのヴィラン）。
+// 正解したヴィランは、同じ日にもう一度正解しても数えないので出さない
 export function villainRetries(state, questions) {
-  return questions.filter(q => state.qs[q.id]?.villain && state.qs[q.id].streak >= 1);
+  return questions.filter(q => state.qs[q.id]?.villain && state.qs[q.id].streak === 0);
 }
 
 export function unitProgress(state, questions, unitId) {
@@ -402,7 +439,7 @@ export function pickTraining(state, questions, units, rng = Math.random, now = D
       .sort((a, b) => r(b).wrong - r(a).wrong);
     const rest = shuffle(qs.filter(q => !villains.includes(q) && !missed.includes(q)), rng);
     const picked = mixSet([
-      { qs: villains, max: SET_SIZE, must: true },
+      { qs: villains, max: SET_SIZE, must: true, written: true },
       { qs: missed, max: SET_SIZE, must: true },
       { qs: rest },
     ], SET_SIZE, { rng });

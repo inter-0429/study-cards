@@ -3,7 +3,7 @@ import {
   createState, recordAnswer, rankFor, touchDay, isEnabled, pickMission, pickGame, pickTimedIndex,
   hasCalc, isCalcOnly, toggleCalcOnly, playQuestions, stageQuestions,
   pickTraining, unitProgress, activeVillainCount, villainRetries, checkInput, underDailyMax, DAILY_MAX,
-  unitSkills, subjectSummary, SKILL_LABEL, SKILL_MIN_ATTEMPTS, includeNewUnits, whyWrong,
+  unitSkills, subjectSummary, SKILL_LABEL, SKILL_MIN_ATTEMPTS, includeNewUnits, whyWrong, applyRedoRule,
 } from './engine.js';
 import { load, save } from './store.js';
 import {
@@ -30,7 +30,8 @@ const app = document.getElementById('app');
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 
 // あとから足した教科の単元は、最初は範囲に入れる（前の版の記録は歴史の単元だけを知っている）
-let state = includeNewUnits(touchDay(load(storage), Date.now()),
+// applyRedoRule: 前の版の記録で、最後にまちがえたままの問題をヴィランにする（1回だけ。2026-12-09）
+let state = includeNewUnits(touchDay(applyRedoRule(load(storage)), Date.now()),
   ALL_UNITS.map(u => u.id), SUBJECTS.find(S => S.id === 'rekishi').units.map(u => u.id));
 // プレゼント（1つの iPhone で1回だけ）。受け取ったら最初の画面で知らせる
 let newGifts = [];
@@ -267,8 +268,9 @@ const HELP = [
     'スカウト券で選手を引ける（すべて架空の選手120人）。同じ選手が出たら★が増える（★5まで）。Sランクが3人そろうと、試合で1回だけ「代打」が使える（まちがえた打席のアウトを取り消して、次の問題で打ち直す）。',
   ]],
   ['ヴィラン（苦手な問題）', [
-    '同じ問題を2回まちがえると、その問題が「ヴィラン」になります。',
-    'ヴィランは今日のミッションや特訓に何度も出ます。2回続けて正解すると撃破でき、経験値 +30。',
+    '問題を1回でもまちがえると、その問題が「ヴィラン」になります。',
+    'ヴィランは今日のミッションや特訓に、先に出ます。選ぶ問題でまちがえた言葉は、書く問題で出ます。',
+    '別々の日に2回正解すると撃破でき、経験値 +30（同じ日の2回目は数えません。4択のまま当てても数えません）。',
   ]],
   ['ボタンの説明', [
     'ステージ：教科書の内容ごとの試験。「挑戦する」でその試験だけ5問、「要点を見る」でまとめを読める。',
@@ -537,7 +539,7 @@ function showQuestion() {
     if (s.game && isOver(s.game)) { s.onDone(s); return; }
     s.idx++;
     if (s.idx >= s.questions.length && s.mode === 'training' && !s.retried) {
-      // 特訓: 正解したけれどまだ倒せていないヴィランを、ラウンドの最後にもう一度出す
+      // 特訓: このラウンドでまちがえたままのヴィランを、ラウンドの最後にもう一度出す
       s.retried = true;
       s.questions = [...s.questions, ...villainRetries(state, s.questions).filter(q => underDailyMax(state, q))];
     }
