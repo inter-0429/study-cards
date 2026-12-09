@@ -15,7 +15,8 @@
 // v32: 生物基礎 五次〜八次を各20問にもどした
 // v33: 論理・表現Ⅱ（準動詞・使役/知覚動詞・仮定法）を足した（data/ronpyo/）
 // v34: 英単語（基本）1150語を足した（data/tango/）
-const CACHE = 'hero-study-v34';
+// v35: やり直しの決まりを変えた（1回まちがえたらヴィラン・別の日に2回正解で撃破・書いて倒す・練習の少ない単元を先に）
+const CACHE = 'hero-study-v35';
 const ASSETS = [
   './',
   './index.html',
