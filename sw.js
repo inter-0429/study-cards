@@ -17,7 +17,8 @@
 // v34: 英単語（基本）1150語を足した（data/tango/）
 // v35: やり直しの決まりを変えた（1回まちがえたらヴィラン・別の日に2回正解で撃破・書いて倒す・練習の少ない単元を先に）
 // v36: 地理総合に13問（FAO・トレーサビリティ・フードマイレージ・インフォーマルセクター・ジェントリフィケーション・インフラ・LRT・クルド人・ロヒンギャ など）
-const CACHE = 'hero-study-v36';
+// v37: 「生物 テスト対策」を別の教科として足した（data/seitest/。体温・腎臓・血液・免疫 61問）
+const CACHE = 'hero-study-v37';
 const ASSETS = [
   './',
   './index.html',
@@ -61,6 +62,7 @@ const ASSETS = [
   './data/why/chiri.js',
   './data/why/eigo.js',
   './data/why/ronpyo.js',
+  './data/why/seitest.js',
   './data/why/tango.js',
   './data/kagaku/units.js',
   './data/kagaku/index.js',
@@ -138,6 +140,11 @@ const ASSETS = [
   './data/eigo/e03.js',
   './data/eigo/e04.js',
   './data/eigo/e05.js',
+  './data/seitest/units.js',
+  './data/seitest/index.js',
+  './data/seitest/v01.js',
+  './data/seitest/v02.js',
+  './data/seitest/v03.js',
   './data/ronpyo/units.js',
   './data/ronpyo/index.js',
   './data/ronpyo/r01.js',
