@@ -21,6 +21,8 @@ import { UNITS as RONPYO_UNITS } from './ronpyo/units.js';
 import { QUESTIONS as RONPYO_QS } from './ronpyo/index.js';
 import { UNITS as TANGO_UNITS } from './tango/units.js';
 import { QUESTIONS as TANGO_QS } from './tango/index.js';
+import { UNITS as SEITEST_UNITS } from './seitest/units.js';
+import { QUESTIONS as SEITEST_QS } from './seitest/index.js';
 import { YOMI } from './yomi.js';
 import { WHY } from './why/index.js';
 
@@ -36,6 +38,8 @@ export const SUBJECTS = [
   { id: 'eigo', name: '英語コミュⅡ', units: EIGO_UNITS, questions: EIGO_QS, fields: ['単語', '熟語', '文法'] },
   { id: 'ronpyo', name: '論理・表現Ⅱ', units: RONPYO_UNITS, questions: RONPYO_QS, fields: ['準動詞', '使役・知覚', '仮定法'] },
   { id: 'tango', name: '英単語（基本）', units: TANGO_UNITS, questions: TANGO_QS, fields: ['動詞', '名詞', '形容詞', '副詞'] },
+  // 2026-12-10: 2学期期末（生物基礎）と同じ範囲のテスト対策。ふだんの生物基礎とは別の教科にしている
+  { id: 'seitest', name: '生物 テスト対策', units: SEITEST_UNITS, questions: SEITEST_QS, fields: ['用語', 'しくみ'] },
 ];
 
 export const ALL_UNITS = SUBJECTS.flatMap(s => s.units);
